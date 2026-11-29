@@ -54,3 +54,37 @@ def detection_events(name, scores, params):                         # list the d
             continue                                                # then it is the same event: skip it
         events.append(t)                                            # otherwise it starts a new event
     return events                                                   # the start times of the events
+
+
+ALERT_LEVEL = {"level shift": "High", "spike": "Medium",           # severity used by the live workflow
+               "moderate excursion": "Low", "minor deviation": "Info"}   # (Info = log only, no message)
+RANK = {"Info": 0, "Low": 1, "Medium": 2, "High": 3}                # order of the severities
+METRICS = [("ec2_cpu", "EC2 CPU utilization"), ("ec2_disk", "EC2 disk write bytes"),   # file name prefix -> readable metric name
+           ("ec2_network", "EC2 network in"), ("iio", "instance network in"),   # (more file-name prefixes)
+           ("elb", "load balancer request count"), ("rds", "RDS CPU utilization"),   # (more file-name prefixes)
+           ("grok", "auto-scaling group metric")]   # (more file-name prefixes)
+
+
+def metric_of(name):                                                # readable metric name of a file
+    for prefix, label in METRICS:                                   # try each known prefix
+        if name.startswith(prefix):                                 # does the file name start with it?
+            return label                                            # yes: return the label
+    return name                                                     # unknown: use the file name
+
+
+def shape_features_live(y, i, now, R):                              # like shape_features, but only uses rows up to `now`
+    """Shape numbers for an incident that started at row i, using only the data up to row `now`."""
+    pre = y[max(0, i - 36): max(0, i - 2)]                          # about 3 hours before the event
+    post = y[i + 3: min(now + 1, i + 39)]                           # what we have so far after the event (at most 3 hours)
+    zone = y[max(0, i - 2): min(now, i + 39) + 1]                   # the whole incident so far (at most 3 hours): its worst point counts
+    base = np.median(pre)                                           # the usual level just before
+    j = np.argmax(np.abs(zone - base))                              # the point furthest from the usual level
+    shift = (np.median(post) - base) / R if len(post) >= 6 else None   # level change; unknown until 6 points have arrived
+    return dict(peak=(zone[j] - base) / R, shift=shift)             # peak is known at once; shift comes later
+
+
+def categorize_live(peak, shift):                                   # the type, possibly provisional
+    """Same rules as categorize; while the shift is unknown only the peak is used."""
+    if shift is None:                                               # too early to know whether the level stays changed
+        return "spike" if abs(peak) >= SPIKE_MIN else "moderate excursion" if abs(peak) >= EXCURSION_MIN else "minor deviation"   # early guess from the peak only
+    return categorize(peak, shift)                                  # otherwise the normal rules

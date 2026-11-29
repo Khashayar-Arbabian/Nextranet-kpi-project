@@ -1,0 +1,26 @@
+id,start,end,type,severity,announced,recurrences,detectors,file
+1,2014-02-26 22:05,2014-02-26 23:10,spike,Medium,True,0,forecast error,ec2_cpu_utilization_24ae8d
+1,2014-02-28 03:35,2014-02-28 04:35,moderate excursion,Low,True,0,forecast error,ec2_cpu_utilization_53ea38
+1,2014-02-24 18:37,2014-02-24 23:02,minor deviation,Info,False,0,z-score,ec2_cpu_utilization_5f5533
+2,2014-02-26 00:22,2014-02-26 01:22,minor deviation,Info,False,0,z-score,ec2_cpu_utilization_5f5533
+3,2014-02-27 08:07,2014-02-27 09:07,minor deviation,Info,False,0,z-score,ec2_cpu_utilization_5f5533
+4,2014-02-27 21:57,2014-02-27 22:57,minor deviation,Info,False,0,z-score,ec2_cpu_utilization_5f5533
+1,2014-04-13 19:20,2014-04-13 21:45,moderate excursion,Low,True,0,z-score,ec2_cpu_utilization_77c1ca
+2,2014-04-16 02:20,2014-04-16 03:20,moderate excursion,Low,True,0,forecast error,ec2_cpu_utilization_77c1ca
+1,2014-04-14 23:44,2014-04-15 02:04,level shift,High,True,0,z-score,ec2_cpu_utilization_ac20cd
+1,2014-04-13 04:09,2014-04-13 05:09,spike,Medium,True,0,z-score,ec2_cpu_utilization_c6585a
+2,2014-04-15 03:19,2014-04-15 04:24,spike,Medium,True,0,forecast error,ec2_cpu_utilization_c6585a
+1,2014-02-24 18:17,2014-02-24 19:22,moderate excursion,Low,True,0,z-score,ec2_cpu_utilization_fe7f93
+2,2014-02-28 05:12,2014-02-28 06:12,moderate excursion,Low,True,0,forecast error,ec2_cpu_utilization_fe7f93
+1,2014-04-13 19:20,2014-04-13 21:35,moderate excursion,Low,True,0,z-score,ec2_disk_write_bytes_c0d644
+1,2014-04-22 16:04,2014-04-22 17:04,minor deviation,Info,False,0,z-score,ec2_network_in_257a54
+1,2014-04-20 15:49,2014-04-20 16:49,minor deviation,Info,False,0,z-score,elb_request_count_8c0756
+2,2014-04-21 21:39,2014-04-21 22:39,moderate excursion,Low,True,0,z-score,elb_request_count_8c0756
+3,2014-04-22 19:34,2014-04-22 20:34,moderate excursion,Low,True,0,forecast error+z-score,elb_request_count_8c0756
+1,2014-01-29 00:45,2014-01-29 05:30,level shift,High,True,1,forecast error+z-score,grok_asg_anomaly
+2,2014-01-29 20:20,2014-01-30 17:50,moderate excursion,Low,True,2,forecast error,grok_asg_anomaly
+1,2013-10-12 21:15,2013-10-12 22:15,minor deviation,Info,False,0,z-score,iio_us-east-1_i-a2eb1cd9_NetworkIn
+1,2014-02-25 07:10,2014-02-25 23:20,level shift,High,True,2,forecast error+z-score,rds_cpu_utilization_cc0c53
+2,2014-02-26 01:05,2014-02-27 07:00,moderate excursion,Low,True,2,forecast error,rds_cpu_utilization_cc0c53
+3,2014-02-27 07:55,2014-02-27 22:10,moderate excursion,Low,True,2,forecast error,rds_cpu_utilization_cc0c53
+4,2014-02-28 02:35,2014-02-28 07:50,moderate excursion,Low,True,2,forecast error,rds_cpu_utilization_cc0c53

@@ -1,0 +1,2 @@
+id,start,end,type,severity,announced,recurrences,detectors
+1,2014-04-14 23:44,2014-04-15 02:04,level shift,High,True,0,z-score

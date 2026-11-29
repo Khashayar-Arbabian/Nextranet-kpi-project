@@ -1,0 +1,75 @@
+{
+  "name": "server-kpi-monitor",
+  "engine": "python (own scheduler loop, one run per new value)",
+  "nodes": [
+    {
+      "id": "replay",
+      "description": "stream the next 5-minute value of the test period (one value per interval)"
+    },
+    {
+      "id": "forecast",
+      "description": "Task 1: forecast the next 12 values (1 hour) with the trained models"
+    },
+    {
+      "id": "detect",
+      "description": "Task 2.1 and 2.3: z-score and forecast-error detectors, early-warning rule"
+    },
+    {
+      "id": "incident",
+      "description": "Task 2.2 and dedupe: categorize, open / update / close one incident per problem"
+    },
+    {
+      "id": "notify",
+      "description": "Telegram: send the alert with a plot, edit it while it lasts, post 'recovered'"
+    },
+    {
+      "id": "failure_alert",
+      "description": "Telegram: tell the engineer that a step failed (rate limited)"
+    }
+  ],
+  "edges": [
+    {
+      "from_": "replay",
+      "to": "forecast"
+    },
+    {
+      "from_": "forecast",
+      "to": "detect"
+    },
+    {
+      "from_": "detect",
+      "to": "incident"
+    },
+    {
+      "from_": "incident",
+      "to": "notify"
+    },
+    {
+      "from_": "forecast",
+      "to": "failure_alert",
+      "on": "error"
+    },
+    {
+      "from_": "detect",
+      "to": "failure_alert",
+      "on": "error"
+    },
+    {
+      "from_": "incident",
+      "to": "failure_alert",
+      "on": "error"
+    },
+    {
+      "from_": "notify",
+      "to": "failure_alert",
+      "on": "error"
+    }
+  ],
+  "settings": {
+    "interval_seconds": "--speed (default 1.0)",
+    "recover_steps": 12,
+    "reopen_steps": 72,
+    "check_every": 3,
+    "secrets": ".env (never committed)"
+  }
+}

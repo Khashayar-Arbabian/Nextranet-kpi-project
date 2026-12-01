@@ -88,7 +88,8 @@ def run(name, start=None, stop=None, speed=1.0, notifier=None, out=None, fail=No
                 notifier.edit(inc["message_id"], N.alert_text(inc, name, times, f"CLOSED {when(times, inc['end'])}", now))   # mark the alert as closed
                 notifier.reply(inc["message_id"], N.close_text(inc, name, times, y), silent=inc["severity"] == "Low")   # and post the 'recovered' message
             elif kind == "warning":                                 # an early warning: one plain message
-                notifier.send(N.warning_text(name, times, t, y[t], cal["rule_lo"], cal["rule_hi"]), None, silent=True)   # send the early warning (always silent)
+                png = N.make_plot(times, y, t, step["forecast"], step["prev_forecast"], f"{name}  (early warning)")   # a plot, like every alert
+                notifier.send(N.warning_text(name, times, t, y[t], cal["rule_lo"], cal["rule_hi"], step["prev_forecast"]), png, silent=True)   # always silent   # send the early warning (always silent)
             pending.pop(0)                                          # sent: remove it (if sending failed we never get here)
 
     def report_failure(step, exc, ctx):                             # tell the engineer a step failed

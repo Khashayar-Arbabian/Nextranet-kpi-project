@@ -53,3 +53,10 @@ def test_alert_text_has_everything_the_brief_asks_for():            # check 3: f
     for part in ["EC2 CPU utilization", "ec2_cpu_utilization_ac20cd", "level shift", "[HIGH]", "Started: 2014-04-15 00:20",   # every required piece of information
                  "Actual: 99", "Forecast: 33", "Deviation: +66", "Status: OPEN"]:   # every required piece
         assert part in text                                         # must be in the message
+
+
+def test_early_warning_text_names_the_kpi_and_shows_actual_versus_forecast():   # check 4: the early warning carries the same basic facts
+    times = pd.date_range("2014-04-15 00:00", periods=10, freq="5min").to_numpy()   # some timestamps
+    text = N.warning_text("ec2_cpu_utilization_ac20cd", times, 4, 55.0, 20.0, 48.0, expected=33.0)   # the message
+    for part in ["[EARLY WARNING", "EC2 CPU utilization", "ec2_cpu_utilization_ac20cd", "Time: 2014-04-15 00:20", "Actual: 55 | Forecast: 33"]:   # the facts
+        assert part in text                                         # must be in the message

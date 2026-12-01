@@ -46,9 +46,13 @@ def close_text(inc, name, times, y):                                # the "recov
     return head + f"KPI is back to normal: now {np.median(y[-12:]):.4g} (before the incident: {inc['base']:.4g})"   # it came back
 
 
-def warning_text(name, times, t, value, lo, hi):                    # the early warning
+def warning_text(name, times, t, value, lo, hi, expected=None):    # the early warning (same fields as an alert, no category yet)
+    fc = f" | Forecast: {expected:.4g}" if expected is not None else ""   # what the model expected for this moment
     return (f"[EARLY WARNING - low confidence] {name}\n"            # title
-            f"{when(times, t)}: value {value:.4g} is outside its normal range ({lo:.4g} to {hi:.4g}).\n"   # what we see
+            f"KPI: {S.metric_of(name)} ({name})\n"                  # which KPI
+            f"Time: {when(times, t)}\n"                              # when
+            f"Actual: {value:.4g}{fc}\n"                             # actual versus forecast
+            f"The value is outside its normal range ({lo:.4g} to {hi:.4g}). Category and severity: none yet (no anomaly confirmed).\n"   # what we see
             "An anomaly may follow within 30 minutes. In our tests only 2-4% of these warnings were followed by one, so no action is needed yet.")   # honest caveat
 
 
